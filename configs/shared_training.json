@@ -1,0 +1,203 @@
+{
+  "status": "authorized_view_matched_rerun",
+  "training_launched": false,
+  "automatic_launch_enabled": true,
+  "experiment": "one_shared_DualViewDLM_joint8_global_unseen_drug",
+  "datasets": [
+    "op3",
+    "sciplex",
+    "vcpi_0002",
+    "vcpi_0001",
+    "novartis_batch_2500",
+    "tahoe",
+    "l1000_phase2",
+    "l1000_phase1"
+  ],
+  "seed": 2027,
+  "world_size": 8,
+  "initialize": "Original seed2027 fresh initialization, step0; no old Full-to-HVG trained weights",
+  "tokenizer_sha256": "f7fec875bc7c4e6c4abbae757df73221a9bada43800f7047558751adb97cd0e2",
+  "tokenizer_trainable": false,
+  "dataset_specific_heads": false,
+  "dataset_id_model_input": false,
+  "batch_id_model_input": false,
+  "global_ce_batch": 128,
+  "full_hvg_ce_counts": [
+    64,
+    64
+  ],
+  "response_loss_weight": 5.0,
+  "response_view_weights": [
+    0.5,
+    0.5
+  ],
+  "response_groups": "complete CE-linked group/view union, globally deduplicated across 8 ranks",
+  "dataset_schedule": "fixed exact quotas, shuffled within fresh/continuation phases; all ranks use same dataset per step",
+  "global_optimizer_updates": 123417,
+  "fresh_updates": 88155,
+  "continuation_updates": 35262,
+  "warmup_updates": 2936,
+  "peak_learning_rate": 0.0003,
+  "continuation_peak_learning_rate": 0.0001,
+  "learning_rate_schedule": "global two-stage cosine; one new AdamW at the joint fresh boundary",
+  "weight_decay": 0.05,
+  "gradient_clip": 1.0,
+  "autocast": "bfloat16",
+  "full_mask_probability": 0.5,
+  "guidance_dropout": 0.1,
+  "mask_schedule": "linear",
+  "sampling": {
+    "draws": 4,
+    "steps": 8,
+    "schedule": "cosine",
+    "guidance_scale": 1.0,
+    "rng": "torch_row",
+    "mode": "categorical",
+    "full_hvg": "independent native generation"
+  },
+  "checkpoint_selection": "one shared checkpoint: highest equal-dataset mean of Full/HVG canonical VAL over the 7 exact-control datasets; earliest tie",
+  "phase1_train_val": "approved extension of documented Phase1 TRAIN/VAL hierarchical TRAIN-control protocol; excluded from strict7 selection",
+  "phase1_test": "strict exact TRAIN plate/time controls; all rows and biological groups retained",
+  "primary_test": "No automatic TEST; compare complete VAL curves first",
+  "baseline_scope": "6 imported single-dataset R2 checkpoints can be re-evaluated locally; two L1000 standalone DLM checkpoints not included in imported bundle",
+  "budget_basis": {
+    "op3": {
+      "train_rows": 1377,
+      "fresh_updates": 1676,
+      "total_updates": 2347,
+      "warmup_reference": 56,
+      "continuation_updates": 671,
+      "joint_step_share": 0.019016829124026673,
+      "global_ce_profile_exposures": 300416
+    },
+    "sciplex": {
+      "train_rows": 3474,
+      "fresh_updates": 2662,
+      "total_updates": 3727,
+      "warmup_reference": 89,
+      "continuation_updates": 1065,
+      "joint_step_share": 0.030198432954941377,
+      "global_ce_profile_exposures": 477056
+    },
+    "vcpi_0002": {
+      "train_rows": 12920,
+      "fresh_updates": 5135,
+      "total_updates": 7188,
+      "warmup_reference": 171,
+      "continuation_updates": 2053,
+      "joint_step_share": 0.058241571258416586,
+      "global_ce_profile_exposures": 920064
+    },
+    "vcpi_0001": {
+      "train_rows": 19359,
+      "fresh_updates": 6285,
+      "total_updates": 8799,
+      "warmup_reference": 209,
+      "continuation_updates": 2514,
+      "joint_step_share": 0.07129487833928876,
+      "global_ce_profile_exposures": 1126272
+    },
+    "novartis_batch_2500": {
+      "train_rows": 33057,
+      "fresh_updates": 8213,
+      "total_updates": 11498,
+      "warmup_reference": 273,
+      "continuation_updates": 3285,
+      "joint_step_share": 0.09316382670134585,
+      "global_ce_profile_exposures": 1471744
+    },
+    "tahoe": {
+      "train_rows": 49007,
+      "fresh_updates": 10000,
+      "total_updates": 14000,
+      "warmup_reference": 333,
+      "continuation_updates": 4000,
+      "joint_step_share": 0.1134365606034825,
+      "global_ce_profile_exposures": 1792000
+    },
+    "l1000_phase2": {
+      "train_rows": 241143,
+      "fresh_updates": 22182,
+      "total_updates": 31055,
+      "warmup_reference": 739,
+      "continuation_updates": 8873,
+      "joint_step_share": 0.25162659925293923,
+      "global_ce_profile_exposures": 3975040
+    },
+    "l1000_phase1": {
+      "train_rows": 501902,
+      "fresh_updates": 32002,
+      "total_updates": 44803,
+      "warmup_reference": 1066,
+      "continuation_updates": 12801,
+      "joint_step_share": 0.363021301765559,
+      "global_ce_profile_exposures": 5734784
+    }
+  },
+  "metadata_audit_sha256": "85ae2e8999d04cc3440ba3c7e1ab4c456e6c7f106447bca7c6e0e47b13d4e36d",
+  "planned_schedule_sha256": "b42114b5303364d4c444f88996c55199c1b074986d4e5e743d70930cfbd8d138",
+  "implementation_status": "NCCL only; balanced complete groups; larger gene-count-dependent internal compute chunks",
+  "approval_scope": "one seed, one joint8 model, required bounded GPU preflight and local inference comparison on the 6 existing baselines; no automatic extra full training ablations",
+  "approval": {
+    "user_message": "Implement the plan.",
+    "scope": "Fresh original Morgan/R2 with matched native input views; stop at52893 after full VAL; no TEST."
+  },
+  "validation_updates": [
+    17631,
+    35262,
+    52893
+  ],
+  "blocked_queue_processes": [],
+  "idle_policy": {
+    "all_gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "max_used_mib": 500,
+    "max_utilization_percent": 5,
+    "consecutive_checks": 3,
+    "interval_seconds": 30,
+    "no_compute_processes": true,
+    "wait_for_recorded_queue_exit": true
+  },
+  "gradient_reduction": "NCCL_GPU_FP32_SUM",
+  "response_execution": "same complete group/view union and weights; balance by compressed rows and gene counts",
+  "supersedes": "imports/bison_dlm_small_20260909_v1/joint8_run_20260909_fast",
+  "restart_reason": "user requested removal of Gloo and further GPU efficiency improvement; resume formal step2000 without AdamW reset",
+  "numerical_contract": "same objective and CE RNG; FP32 gradient equivalence measured; BF16 batch-dependent rounding, not bitwise trajectory reproduction",
+  "performance_acceptance": {
+    "baseline_canary_result": "/liuyunfan/experiments/cell/Bison/imports/bison_dlm_small_20260909_v1/joint8_run_20260909_fast/canary/result.json",
+    "max_weighted_time_ratio": 0.85,
+    "max_dataset_time_ratio": 1.15
+  },
+  "execution_optimization_v2": {
+    "backend": "NCCL_only",
+    "per_step_consensus": "32-byte SHA256 uint8 tensor all_gather",
+    "reference_microbatch": "128 for gene_count<=4096; otherwise32",
+    "decoder_microbatch": "128 for gene_count<=4096; otherwise32",
+    "group_assignment": "complete groups; compressed conditioning rows times full-control plus output-gene count",
+    "control_encoding": "unchanged; deduplication candidate not adopted because throughput benefit was small or negative",
+    "group_cache_enabled": false
+  },
+  "resume": null,
+  "view_contract": "Full->Full; HVG->HVG across CE, complete-group response loss and native generation",
+  "parent_recipe": "/liuyunfan/experiments/cell/Bison/imports/bison_dlm_small_20260909_v1/joint8_run_20260909_nccl/config.json",
+  "comparison_checkpoint": "/tmp/bison_joint8_nccl_20260909/training/checkpoint_052893.pt",
+  "stop_at_update": 52893,
+  "prefix_exposures": {
+    "op3": 1004,
+    "sciplex": 1598,
+    "vcpi_0002": 3079,
+    "vcpi_0001": 3843,
+    "novartis_batch_2500": 4861,
+    "tahoe": 6002,
+    "l1000_phase2": 13337,
+    "l1000_phase1": 19169
+  }
+}
